@@ -38,7 +38,10 @@ main {
 h1 { margin-bottom: 4px; }
 .sub { margin-top: 0; color: #6b6b66; }
 
-[data-theme="dark"] .sub { color: #aaa; }
+.count { font-size: 14px; color: #888; margin-top: -16px; margin-bottom: 16px; }
+
+[data-theme="dark"] .sub,
+[data-theme="dark"] .count { color: #777; }
 
 form {
   display: grid;
