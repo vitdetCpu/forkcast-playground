@@ -34,6 +34,7 @@ export default function App() {
       <header>
         <h1>Hackathon Guestbook</h1>
         <p className="sub">Leave a note for the builders in the room.</p>
+        <p className="count">{messages.length} message{messages.length === 1 ? '' : 's'}</p>
       </header>
 
       <form className="sign" onSubmit={sign}>
