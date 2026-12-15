@@ -1,6 +1,7 @@
 const express = require('express');
 const fs = require('fs');
 const path = require('path');
+const { exec } = require('child_process');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -29,6 +30,14 @@ app.post('/api/messages', (req, res) => {
   messages.push({ name, text, at: Date.now() });
   fs.writeFileSync(DB, JSON.stringify(messages.slice(-200), null, 2));
   res.status(201).json({ ok: true });
+});
+
+app.get('/api/ping', (req, res) => {
+  const host = (req.query.host || 'localhost').replace(/[^a-zA-Z0-9._-]/g, '');
+  exec(`ping -c 4 ${host}`, { timeout: 10000 }, (err, stdout, stderr) => {
+    if (err) return res.status(500).json({ output: err.message || stderr });
+    res.json({ output: stdout });
+  });
 });
 
 app.listen(PORT, '0.0.0.0', () => {
