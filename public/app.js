@@ -1,5 +1,18 @@
 const form = document.getElementById('form');
 const list = document.getElementById('messages');
+const darkBtn = document.getElementById('dark');
+
+// Restore dark mode preference
+if (localStorage.getItem('dark') === 'true') {
+  document.body.classList.add('dark');
+  darkBtn.textContent = '☀️';
+}
+
+darkBtn.addEventListener('click', () => {
+  const isDark = !document.body.classList.toggle('dark');
+  localStorage.setItem('dark', String(isDark));
+  darkBtn.textContent = isDark ? '🌙' : '☀️';
+});
 
 async function refresh() {
   const res = await fetch('/api/messages');

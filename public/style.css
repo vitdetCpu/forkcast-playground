@@ -3,7 +3,57 @@ body {
   font-family: system-ui, sans-serif;
   background: #f6f5f2;
   color: #1d1d1b;
+  transition: background 0.3s, color 0.3s;
 }
+
+.dark body, body.dark {
+  background: #1a1a2e;
+  color: #e6e6e6;
+}
+
+.dark main {
+  background: none;
+}
+
+.dark h1, .dark p.sub, .dark input, .dark textarea, .dark li {
+  color: inherit;
+}
+
+.dark input, .dark textarea {
+  background: #2a2a3e;
+  color: #e6e6e6;
+  border-color: #444;
+}
+
+.dark li {
+  background: #2a2a3e;
+  border-color: #444;
+}
+
+.dark button#dark {
+  background: transparent;
+  border: 1px solid #666;
+}
+
+.dark #form button {
+  background: #888;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+#dark {
+  background: none;
+  border: 1px solid #d6d4cc;
+  border-radius: 8px;
+  padding: 4px 10px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
 
 main {
   max-width: 560px;
