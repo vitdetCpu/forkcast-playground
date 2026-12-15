@@ -5,6 +5,30 @@ body {
   color: #1d1d1b;
 }
 
+[data-theme="dark"] body {
+  background: #1a1a1a;
+  color: #e5e5e5;
+}
+
+#dark-toggle {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  background: none;
+  border: 1px solid #d6d4cc;
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 18px;
+  cursor: pointer;
+  line-height: 1;
+}
+
+[data-theme="dark"] #dark-toggle {
+  border-color: #555;
+  background: #2a2a2a;
+  color: #fff;
+}
+
 main {
   max-width: 560px;
   margin: 48px auto;
@@ -13,6 +37,8 @@ main {
 
 h1 { margin-bottom: 4px; }
 .sub { margin-top: 0; color: #6b6b66; }
+
+[data-theme="dark"] .sub { color: #aaa; }
 
 form {
   display: grid;
@@ -27,6 +53,13 @@ input, textarea, button {
   border-radius: 8px;
 }
 
+[data-theme="dark"] input,
+[data-theme="dark"] textarea {
+  background: #2a2a2a;
+  color: #e5e5e5;
+  border-color: #555;
+}
+
 textarea { min-height: 72px; resize: vertical; }
 
 button {
@@ -34,6 +67,11 @@ button {
   color: #fff;
   border: none;
   cursor: pointer;
+}
+
+[data-theme="dark"] button[type="submit"] {
+  background: #fff;
+  color: #1d1d1b;
 }
 
 ul { list-style: none; padding: 0; }
@@ -44,6 +82,11 @@ li {
   border-radius: 8px;
   padding: 12px 14px;
   margin-bottom: 8px;
+}
+
+[data-theme="dark"] li {
+  background: #2a2a2a;
+  border-color: #555;
 }
 
 li p { margin: 4px 0 0; }
