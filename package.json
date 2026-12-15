@@ -1,13 +1,20 @@
 {
   "name": "forkcast-playground",
-  "version": "1.0.0",
   "private": true,
+  "version": "2.0.0",
   "description": "Tiny guestbook that a live audience changes one request at a time",
-  "main": "server.js",
+  "type": "module",
   "scripts": {
-    "start": "node server.js"
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
   },
   "dependencies": {
-    "express": "^4.21.2"
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.3.1",
+    "vite": "^8.4.3"
   }
 }

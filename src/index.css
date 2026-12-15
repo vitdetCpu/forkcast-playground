@@ -1,0 +1,54 @@
+:root {
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: #1d1d1b;
+  background: #f6f5f2;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+
+.page {
+  max-width: 600px;
+  margin: 48px auto;
+  padding: 0 16px;
+}
+
+h1 { margin: 0 0 4px; font-size: 2.2rem; }
+.sub { margin: 0; color: #6b6b66; font-size: 1.1rem; }
+
+.sign {
+  display: grid;
+  gap: 8px;
+  margin: 24px 0;
+}
+
+.sign input,
+.sign textarea,
+.sign button {
+  font: inherit;
+  font-size: 1rem;
+  padding: 12px 14px;
+  border: 1px solid #d6d4cc;
+  border-radius: 10px;
+}
+
+.sign textarea { min-height: 80px; resize: vertical; }
+
+.sign button {
+  background: #1d1d1b;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+}
+
+.messages { list-style: none; padding: 0; margin: 0; }
+
+.messages li {
+  background: #fff;
+  border: 1px solid #e6e4dc;
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-bottom: 10px;
+}
+
+.messages p { margin: 4px 0 0; }
