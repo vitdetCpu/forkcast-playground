@@ -90,3 +90,24 @@ h1 { margin: 0 0 4px; font-size: 2.2rem; }
 }
 
 .messages p { margin: 4px 0 0; }
+
+/* Confetti */
+.confetti-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+}
+.confetti-piece {
+  position: absolute;
+  top: -16px;
+  display: block;
+  border-radius: 2px;
+  animation: confettiFall linear forwards;
+}
+@keyframes confettiFall {
+  to {
+    transform: translateY(110vh) rotate(720deg);
+    opacity: 0;
+  }
+}
