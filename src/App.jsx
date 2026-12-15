@@ -18,6 +18,7 @@ export default function App() {
   const [messages, setMessages] = useState(loadMessages)
   const [name, setName] = useState('')
   const [text, setText] = useState('')
+  const [dark, setDark] = useState(false)
 
   function sign(e) {
     e.preventDefault()
@@ -30,11 +31,15 @@ export default function App() {
   }
 
   return (
-    <main className="page">
+    <main className={dark ? 'page dark' : 'page'}>
       <header>
         <h1>Hackathon Guestbook</h1>
         <p className="sub">Leave a note for the builders in the room.</p>
       </header>
+
+      <button className="toggle" onClick={() => setDark(d => !d)} title="Toggle dark mode">
+        {dark ? '☀️' : '🌙'}
+      </button>
 
       <form className="sign" onSubmit={sign}>
         <input value={name} onChange={(e) => setName(e.target.value)} placeholder="Your name" maxLength={40} />
