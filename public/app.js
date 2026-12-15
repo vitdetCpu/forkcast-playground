@@ -1,5 +1,15 @@
 const form = document.getElementById('form');
 const list = document.getElementById('messages');
+const toggle = document.getElementById('darkToggle');
+
+/* ── Dark mode ── */
+const saved = localStorage.getItem('theme');
+if (saved === 'dark') { document.body.className = 'dark'; }
+toggle.addEventListener('click', () => {
+  const isDark = document.body.classList.toggle('dark');
+  localStorage.setItem('theme', isDark ? 'dark' : 'light');
+  toggle.textContent = isDark ? '☀️' : '🌙';
+});
 
 async function refresh() {
   const res = await fetch('/api/messages');

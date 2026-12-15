@@ -5,6 +5,31 @@ body {
   color: #1d1d1b;
 }
 
+body.dark {
+  background: #181816;
+  color: #e4e4e0;
+}
+
+body.dark .sub { color: #a7a79e; }
+
+body.dark input,
+body.dark textarea {
+  background: #22221e;
+  border-color: #383830;
+  color: #e4e4e0;
+}
+
+body.dark li {
+  background: #22221e;
+  border-color: #383830;
+}
+
+body.dark button.toggle {
+  background: transparent;
+  color: #e4e4e0;
+  border-color: #383830;
+}
+
 main {
   max-width: 560px;
   margin: 48px auto;
@@ -34,6 +59,15 @@ button {
   color: #fff;
   border: none;
   cursor: pointer;
+}
+
+.toggle {
+  background: none;
+  border: 1px solid #d6d4cc;
+  border-radius: 8px;
+  font-size: 18px;
+  cursor: pointer;
+  padding: 4px 8px;
 }
 
 ul { list-style: none; padding: 0; }

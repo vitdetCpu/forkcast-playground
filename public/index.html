@@ -6,9 +6,12 @@
   <title>Hackathon Guestbook</title>
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="light">
   <main>
-    <h1>Hackathon Guestbook</h1>
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h1>Hackathon Guestbook</h1>
+      <button id="darkToggle" class="toggle" aria-label="Toggle dark mode">🌙</button>
+    </div>
     <p class="sub">Leave a note for the builders in the room.</p>
 
     <form id="form">
