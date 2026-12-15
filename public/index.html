@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hackathon Guestbook</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>Hackathon Guestbook</h1>
+    <p class="sub">Leave a note for the builders in the room.</p>
+
+    <form id="form">
+      <input id="name" placeholder="Your name" maxlength="40">
+      <textarea id="text" placeholder="Say something" maxlength="280" required></textarea>
+      <button type="submit">Sign the guestbook</button>
+    </form>
+
+    <ul id="messages"></ul>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

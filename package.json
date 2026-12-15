@@ -1,0 +1,13 @@
+{
+  "name": "forkcast-playground",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Tiny guestbook that a live audience changes one request at a time",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
