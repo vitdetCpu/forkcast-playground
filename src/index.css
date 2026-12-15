@@ -13,6 +13,13 @@ body { margin: 0; }
   padding: 0 16px;
 }
 
+.page > header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+
 h1 { margin: 0 0 4px; font-size: 2.2rem; }
 .sub { margin: 0; color: #6b6b66; font-size: 1.1rem; }
 
@@ -52,3 +59,34 @@ h1 { margin: 0 0 4px; font-size: 2.2rem; }
 }
 
 .messages p { margin: 4px 0 0; }
+
+.page.dark { background: #1a1a1a; color: #e6e5de; }
+.page.dark h1 { color: #f6f5f2; }
+.page.dark .sub { color: #9b9b95; }
+.page.dark .sign input,
+.page.dark .sign textarea {
+  background: #2a2a28;
+  color: #e6e5de;
+  border-color: #3d3d3a;
+}
+.page.dark .sign button {
+  background: #e6e5de;
+  color: #1a1a1a;
+}
+.page.dark .messages li {
+  background: #2a2a28;
+  border-color: #3d3d3a;
+}
+
+.toggle-dark {
+  background: none;
+  border: 1px solid #d6d4cc;
+  border-radius: 8px;
+  padding: 4px 10px;
+  font-size: 1.1rem;
+  cursor: pointer;
+  line-height: 1;
+}
+.page.dark .toggle-dark {
+  border-color: #3d3d3a;
+}

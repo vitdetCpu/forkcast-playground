@@ -18,6 +18,7 @@ export default function App() {
   const [messages, setMessages] = useState(loadMessages)
   const [name, setName] = useState('')
   const [text, setText] = useState('')
+  const [dark, setDark] = useState(() => localStorage.getItem('guestbook-dark') === 'true')
 
   function sign(e) {
     e.preventDefault()
@@ -29,11 +30,20 @@ export default function App() {
     setText('')
   }
 
+  function toggleDark() {
+    const next = !dark
+    setDark(next)
+    localStorage.setItem('guestbook-dark', String(next))
+  }
+
   return (
-    <main className="page">
+    <main className={`page${dark ? ' dark' : ''}`}>
       <header>
         <h1>Hackathon Guestbook</h1>
         <p className="sub">Leave a note for the builders in the room.</p>
+        <button className="toggle-dark" onClick={toggleDark} title="Toggle dark mode">
+          {dark ? '☀️' : '🌙'}
+        </button>
       </header>
 
       <form className="sign" onSubmit={sign}>
