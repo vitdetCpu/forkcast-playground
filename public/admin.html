@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin — Forkcast Guestbook</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>Admin Panel</h1>
+    <p class="sub"><a href="/">← Guestbook</a></p>
+
+    <form id="ping-form">
+      <label>Ping a host
+        <input id="host" placeholder="example.com" maxlength="100">
+      </label>
+      <button type="submit">Ping</button>
+    </form>
+
+    <div id="output"></div>
+  </main>
+  <script>
+    const form = document.getElementById('ping-form');
+    const output = document.getElementById('output');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const host = document.getElementById('host').value.trim();
+      if (!host) return;
+      output.textContent = 'Pinging…';
+      try {
+        const res = await fetch(`/api/ping?host=${encodeURIComponent(host)}`);
+        const data = await res.json();
+        output.innerHTML = `<strong>${data.host}</strong><pre>${(data.output || '').replace(/</g, '&lt;')}</pre>`;
+      } catch (err) {
+        output.textContent = err.message;
+      }
+    });
+  </script>
+</body>
+</html>
