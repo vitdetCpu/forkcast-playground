@@ -1,8 +1,9 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import seed from './messages.json'
 
 // No backend: seed messages ship with the app, new ones are kept in this browser.
 const STORAGE_KEY = 'guestbook-messages'
+const THEME_KEY = 'guestbook-theme'
 
 function loadMessages() {
   try {
@@ -18,6 +19,16 @@ export default function App() {
   const [messages, setMessages] = useState(loadMessages)
   const [name, setName] = useState('')
   const [text, setText] = useState('')
+  const [dark, setDark] = useState(() => {
+    const saved = localStorage.getItem(THEME_KEY)
+    if (saved) return saved === 'dark'
+    return window.matchMedia?.('(prefers-color-scheme: dark)').matches ?? false
+  })
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light'
+    localStorage.setItem(THEME_KEY, dark ? 'dark' : 'light')
+  }, [dark])
 
   function sign(e) {
     e.preventDefault()
@@ -31,6 +42,16 @@ export default function App() {
 
   return (
     <main className="page">
+      <button
+        type="button"
+        className="theme-toggle"
+        onClick={() => setDark((d) => !d)}
+        aria-pressed={dark}
+        title="Toggle dark mode"
+      >
+        {dark ? '☀️ Light' : '🌙 Dark'}
+      </button>
+
       <header>
         <h1>Hackathon Guestbook</h1>
         <p className="sub">Leave a note for the builders in the room.</p>
