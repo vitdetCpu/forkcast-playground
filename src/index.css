@@ -93,3 +93,36 @@ h1 { margin: 0 0 4px; font-size: 2.2rem; }
 .toggle-dark:hover {
   opacity: 1;
 }
+
+/* Confetti burst */
+.confetti-container {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  pointer-events: none;
+  z-index: 999;
+}
+
+.confetti {
+  position: absolute;
+  bottom: 20%;
+  left: 50%;
+  width: var(--size);
+  height: calc(var(--size) * 1.4);
+  background: var(--color);
+  border-radius: 2px;
+  transform: translate(-50%, 0) rotate(calc(var(--i, 0) * 15deg));
+  animation: confetti-burst 1.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+  animation-delay: var(--delay, 0s);
+  opacity: 0;
+}
+
+@keyframes confetti-burst {
+  0% {
+    transform: translate(-50%, 0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(calc(-50% + var(--cx)), var(--cy)) scale(0.3) rotate(calc(var(--cx) * 3deg));
+    opacity: 0;
+  }
+}

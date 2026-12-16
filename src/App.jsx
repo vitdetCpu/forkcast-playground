@@ -19,11 +19,14 @@ export default function App() {
   const [name, setName] = useState('')
   const [text, setText] = useState('')
   const [dark, setDark] = useState(() => localStorage.getItem('guestbook-dark') === 'true')
+  const [burst, setBurst] = useState(0)
 
   function sign(e) {
     e.preventDefault()
     const body = text.trim()
     if (!body) return
+    setBurst((b) => b + 1)
+    setTimeout(() => setBurst(0), 1500)
     const next = [{ name: name.trim() || 'anon', text: body, at: Date.now() }, ...messages].slice(0, 200)
     setMessages(next)
     localStorage.setItem(STORAGE_KEY, JSON.stringify(next))
@@ -56,6 +59,24 @@ export default function App() {
           </li>
         ))}
       </ul>
+
+      {burst > 0 && (
+        <div className="confetti-container">
+          {Array.from({ length: 24 }).map((_, i) => (
+            <span
+              key={i}
+              className="confetti"
+              style={{
+                '--cx': (Math.random() - 0.5) * 300,
+                '--cy': -(Math.random() * 350 + 80),
+                delay: `${Math.random() * 0.2}s`,
+                size: `${6 + Math.random() * 6}px`,
+                color: ['#ff7b0e', '#ffd700', '#0ea5e9', '#f43f5e', '#a855f7', '#34d399'][i % 6],
+              }}
+            />
+          ))}
+        </div>
+      )}
     </main>
   )
 }
