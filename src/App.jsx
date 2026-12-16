@@ -18,6 +18,7 @@ export default function App() {
   const [messages, setMessages] = useState(loadMessages)
   const [name, setName] = useState('')
   const [text, setText] = useState('')
+  const [dark, setDark] = useState(() => localStorage.getItem('guestbook-dark') === 'true')
 
   function sign(e) {
     e.preventDefault()
@@ -29,13 +30,18 @@ export default function App() {
     setText('')
   }
 
+  function toggle() {
+    setDark((d) => !d)
+    document.documentElement.dataset.theme = dark ? '' : 'dark'
+  }
+
   return (
     <main className="page">
       <header>
         <h1>Hackathon Guestbook</h1>
         <p className="sub">Leave a note for the builders in the room.</p>
+        <button className="toggle-dark" onClick={toggle} aria-label="Toggle dark mode">{dark ? '☀️' : '🌙'}</button>
       </header>
-
       <form className="sign" onSubmit={sign}>
         <input value={name} onChange={(e) => setName(e.target.value)} placeholder="Your name" maxLength={40} />
         <textarea value={text} onChange={(e) => setText(e.target.value)} placeholder="Say something" maxLength={280} required />
