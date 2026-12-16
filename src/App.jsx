@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import seed from './messages.json'
 
 // No backend: seed messages ship with the app, new ones are kept in this browser.
@@ -19,6 +19,7 @@ export default function App() {
   const [name, setName] = useState('')
   const [text, setText] = useState('')
   const [confettiKey, setConfettiKey] = useState(0)
+  const [dark, setDark] = useState(false)
 
   const COLORS = ['#ef4443','#f59e0b','#10b981','#3b82f6','#8b5cf6','#ec4899','#06b6d4']
 
@@ -36,6 +37,10 @@ export default function App() {
     setText('')
     triggerConfetti()
   }
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light')
+  }, [dark])
 
   return (
     <main className="page">
@@ -57,8 +62,13 @@ export default function App() {
       )}
 
       <header>
-        <h1>Hackathon Guestbook</h1>
-        <p className="sub">Leave a note for the builders in the room.</p>
+        <div>
+          <h1>Hackathon Guestbook</h1>
+          <p className="sub">Leave a note for the builders in the room.</p>
+        </div>
+        <button className="dark-toggle" onClick={() => setDark((d) => !d)} aria-label="Toggle dark mode">
+          {dark ? '☀️' : '🌙'}
+        </button>
       </header>
 
       <form className="sign" onSubmit={sign}>
